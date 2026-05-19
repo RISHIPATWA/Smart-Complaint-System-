@@ -19,7 +19,7 @@ const ComplaintDetail = () => {
 
   const fetchComplaint = async () => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/complaints/${id}`);
+      const response = await axios.get(`${process.env.REACT_APP_API_URL || 'http://localhost:5000'}/api/complaints/${id}`);
       setComplaint(response.data);
       setNewStatus(response.data.status);
       setLoading(false);
@@ -38,7 +38,7 @@ const ComplaintDetail = () => {
     setUpdating(true);
     try {
       await axios.put(
-        `http://localhost:5000/api/complaints/${id}`,
+        `${process.env.REACT_APP_API_URL || 'http://localhost:5000'}/api/complaints/${id}`,
         { status: newStatus },
         {
           headers: {
@@ -66,7 +66,7 @@ const ComplaintDetail = () => {
     }
 
     try {
-      await axios.delete(`http://localhost:5000/api/complaints/${id}`, {
+      await axios.delete(`${process.env.REACT_APP_API_URL || 'http://localhost:5000'}/api/complaints/${id}`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }

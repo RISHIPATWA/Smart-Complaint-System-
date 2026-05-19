@@ -48,7 +48,7 @@ const ComplaintForm = () => {
     setLoading(true);
     setError('');
     try {
-      const response = await axios.post('http://localhost:5000/api/complaints/ai/analyze', {
+      const response = await axios.post('https://smart-complaint-system-backend-g1n2.onrender.com/api/complaints/ai/analyze', {
         title: formData.title,
         description: formData.description,
         category: formData.category,
@@ -70,7 +70,7 @@ const ComplaintForm = () => {
     setLoading(true);
 
     try {
-      const response = await axios.post('http://localhost:5000/api/complaints', formData, {
+      const response = await axios.post('https://smart-complaint-system-backend-g1n2.onrender.com/api/complaints', formData, {
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('token')}`
         }

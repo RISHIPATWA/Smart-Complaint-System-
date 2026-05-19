@@ -22,7 +22,7 @@ const ComplaintList = () => {
 
   const fetchComplaints = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/complaints');
+      const response = await axios.get(`${process.env.REACT_APP_API_URL || 'http://localhost:5000'}/api/complaints`);
       setComplaints(response.data.complaints);
       setLoading(false);
     } catch (error) {
